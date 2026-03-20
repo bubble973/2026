@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="ko" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>교육의 이해 - 랜딩페이지</title>
+    <!-- Tailwind CSS (CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Tailwind 설정: 다크모드를 class 기반으로 동작하게 설정 -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#4F46E5', // Indigo-600
+                        secondary: '#10B981', // Emerald-500
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* 커스텀 애니메이션 및 트랜지션 효과 */
+        body {
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* 메모리 파이프라인 연결선 애니메이션 */
+        .flow-line {
+            position: relative;
+        }
+        .flow-line::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: currentColor;
+            z-index: -1;
+            opacity: 0.3;
+        }
+        
+        /* 숨김 처리 유틸리티 */
+        .hidden-content {
+            display: none;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 dark:bg-gray-900 dark:text-gray-100 font-sans min-h-screen flex flex-col">
+
+    <!-- 내비게이션 바 -->
+    <nav class="sticky top-0 z-50 backdrop-blur-md bg-white/70 dark:bg-gray-900/80 border-b border-gray-200 dark:border-gray-700">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center gap-2">
+                    <i class="fas fa-book-open text-primary text-2xl"></i>
+                    <span class="font-bold text-xl tracking-tight">교육의 이해</span>
+                </div>
+                <div>
+                    <button id="theme-toggle" class="p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-800 transition-colors" aria-label="Toggle Dark Mode">
+                        <i id="theme-icon" class="fas fa-moon text-xl text-gray-600 dark:text-gray-300"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 히어로 섹션 -->
+    <header class="py-20 text-center px-4">
+        <h1 class="text-4xl md:text-5xl font-extrabold mb-6 animate-[fadeIn_1s_ease-out]">
+            어떻게 배우고, <span class="text-primary dark:text-indigo-400">어떻게 기억할 것인가?</span>
+        </h1>
+        <p class="text-lg md:text-xl text-gray-600 dark:text-gray-300 max-w-2xl mx-auto mb-10">
+            이번 학기 "교육의 이해" 수업에서는 학습자가 스스로 성장하는 과정과, 
+            인간의 뇌가 정보를 처리하고 기억하는 핵심 원리를 탐구합니다.
+        </p>
+        <div class="flex justify-center gap-4">
+            <a href="#grow-section" class="px-6 py-3 bg-primary text-white font-semibold rounded-lg shadow-md hover:bg-indigo-700 transition-colors">
+                Grow 모형 알아보기
+            </a>
+            <a href="#memory-section" class="px-6 py-3 bg-white dark:bg-gray-800 text-gray-800 dark:text-white border border-gray-300 dark:border-gray-600 font-semibold rounded-lg shadow-sm hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
+                학습과 기억 탐구
+            </a>
+        </div>
+    </header>
+
+    <main class="flex-grow">
+        <!-- 섹션 1: Grow의 자기주도학습모형 -->
+        <section id="grow-section" class="py-16 bg-white dark:bg-gray-800 border-y border-gray-200 dark:border-gray-700">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold mb-4 text-primary dark:text-indigo-400">Grow의 자기주도학습모형 (SSDL)</h2>
+                    <p class="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
+                        Gerald Grow는 학습자의 자기주도성 수준에 따라 교사의 역할도 변화해야 한다고 주장했습니다. 
+                        각 단계를 클릭하여 학습자와 교사의 이상적인 관계를 확인해보세요.
+                    </p>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-8 items-start">
+                    <!-- 단계 선택 버튼 (인터랙티브) -->
+                    <div class="flex flex-col gap-3" id="grow-buttons">
+                        <!-- 버튼들은 JS로 렌더링 됩니다 -->
+                    </div>
+
+                    <!-- 단계 상세 설명 패널 -->
+                    <div id="grow-detail-panel" class="bg-gray-50 dark:bg-gray-700/50 p-8 rounded-2xl shadow-inner border border-gray-100 dark:border-gray-600 min-h-[300px] flex flex-col justify-center transition-all duration-300">
+                        <div class="text-center text-gray-400 dark:text-gray-500 italic">
+                            <i class="fas fa-hand-pointer text-4xl mb-3"></i>
+                            <p>좌측의 단계를 클릭하여 상세 내용을 확인하세요.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 섹션 2: 학습과 기억 (정보처리이론) -->
+        <section id="memory-section" class="py-16 bg-gray-50 dark:bg-gray-900">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold mb-4 text-secondary dark:text-emerald-400">학습과 기억 (정보처리 모형)</h2>
+                    <p class="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
+                        외부의 자극이 우리의 기억 속에 영구적으로 자리 잡기까지의 과정을 정보처리이론의 관점에서 살펴봅니다.
+                        각 저장소를 클릭하면 세부 작용을 볼 수 있습니다.
+                    </p>
+                </div>
+
+                <!-- 인터랙티브 파이프라인 -->
+                <div class="relative flex flex-col md:flex-row justify-between items-center gap-6 mb-12 max-w-4xl mx-auto z-10">
+                    
+                    <!-- 감각기억 -->
+                    <button class="memory-node w-full md:w-1/3 bg-white dark:bg-gray-800 border-2 border-emerald-500 rounded-xl p-6 text-center shadow-lg hover:-translate-y-1 transition-transform cursor-pointer" data-target="sensory">
+                        <i class="fas fa-eye text-3xl text-emerald-500 mb-3"></i>
+                        <h3 class="font-bold text-lg">감각 기억</h3>
+                        <p class="text-sm text-gray-500 dark:text-gray-400 mt-2">Sensory Memory</p>
+                    </button>
+
+                    <!-- 화살표 (주의/지각) -->
+                    <div class="hidden md:flex flex-col items-center text-emerald-600 dark:text-emerald-400">
+                        <span class="text-xs font-bold mb-1">주의 / 지각</span>
+                        <i class="fas fa-arrow-right text-2xl"></i>
+                    </div>
+                    <div class="md:hidden text-emerald-600 dark:text-emerald-400">
+                        <i class="fas fa-arrow-down text-2xl"></i>
+                    </div>
+
+                    <!-- 단기/작업기억 -->
+                    <button class="memory-node w-full md:w-1/3 bg-white dark:bg-gray-800 border-2 border-blue-500 rounded-xl p-6 text-center shadow-lg hover:-translate-y-1 transition-transform cursor-pointer" data-target="working">
+                        <i class="fas fa-brain text-3xl text-blue-500 mb-3"></i>
+                        <h3 class="font-bold text-lg">작업 기억</h3>
+                        <p class="text-sm text-gray-500 dark:text-gray-400 mt-2">Working Memory</p>
+                    </button>
+
+                    <!-- 화살표 (부호화/인출) -->
+                    <div class="hidden md:flex flex-col items-center text-purple-600 dark:text-purple-400">
+                        <span class="text-xs font-bold mb-1">부호화</span>
+                        <div class="flex items-center gap-1">
+                            <i class="fas fa-arrow-right text-xl"></i>
+                            <i class="fas fa-arrow-left text-xl opacity-50" title="인출"></i>
+                        </div>
+                        <span class="text-xs font-bold mt-1 opacity-70">인출</span>
+                    </div>
+                    <div class="md:hidden text-purple-600 dark:text-purple-400">
+                        <i class="fas fa-arrow-down text-2xl"></i>
+                    </div>
+
+                    <!-- 장기기억 -->
+                    <button class="memory-node w-full md:w-1/3 bg-white dark:bg-gray-800 border-2 border-purple-500 rounded-xl p-6 text-center shadow-lg hover:-translate-y-1 transition-transform cursor-pointer" data-target="longterm">
+                        <i class="fas fa-database text-3xl text-purple-500 mb-3"></i>
+                        <h3 class="font-bold text-lg">장기 기억</h3>
+                        <p class="text-sm text-gray-500 dark:text-gray-400 mt-2">Long-term Memory</p>
+                    </button>
+                </div>
+
+                <!-- 메모리 상세 설명 컨테이너 -->
+                <div id="memory-detail-container" class="max-w-4xl mx-auto bg-white dark:bg-gray-800 p-8 rounded-2xl shadow-md border border-gray-100 dark:border-gray-700 hidden-content">
+                    <div id="memory-detail-content" class="fade-in">
+                        <!-- 내용은 JS로 채워집니다 -->
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- 푸터 -->
+    <footer class="bg-gray-100 dark:bg-gray-950 py-8 text-center text-gray-500 dark:text-gray-400 text-sm">
+        <p>© 2026 교육의 이해 (Understanding Education). All rights reserved.</p>
+        <p class="mt-2">Designed for Pedagogy Class Landing Page</p>
+    </footer>
+
+    <!-- 인터랙션 로직 (Vanilla JS) -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            /* =========================================
+               1. 다크 모드 토글 로직
+               ========================================= */
+            const themeToggleBtn = document.getElementById('theme-toggle');
+            const themeIcon = document.getElementById('theme-icon');
+            const htmlElement = document.documentElement;
+
+            // 로컬 스토리지에 저장된 테마 확인 (없으면 light)
+            const currentTheme = localStorage.getItem('theme') || 'light';
+            if (currentTheme === 'dark') {
+                htmlElement.classList.add('dark');
+                themeIcon.classList.replace('fa-moon', 'fa-sun');
+            }
+
+            themeToggleBtn.addEventListener('click', () => {
+                htmlElement.classList.toggle('dark');
+                const isDark = htmlElement.classList.contains('dark');
+                
+                if (isDark) {
+                    themeIcon.classList.replace('fa-moon', 'fa-sun');
+                    localStorage.setItem('theme', 'dark');
+                } else {
+                    themeIcon.classList.replace('fa-sun', 'fa-moon');
+                    localStorage.setItem('theme', 'light');
+                }
+            });
+
+
+            /* =========================================
+               2. Grow 자기주도학습모형 로직
+               ========================================= */
+            const growData = [
+                {
+                    stage: 1,
+                    title: "단계 1: 의존적 학습자",
+                    studentStatus: "학습 내용에 대한 지식이나 동기가 부족하며, 교사에게 전적으로 의존합니다.",
+                    teacherRole: "권위자 / 전문가 (Authority / Expert)",
+                    teacherAction: "명확한 지시와 구체적인 피드백을 제공하고, 강의 중심으로 수업을 이끕니다.",
+                    color: "bg-red-500",
+                    lightBg: "bg-red-50",
+                    darkBg: "dark:bg-red-900/20"
+                },
+                {
+                    stage: 2,
+                    title: "단계 2: 관심 있는 학습자",
+                    studentStatus: "학습의 필요성은 느끼지만 아직 주도성은 낮습니다. 흥미 유발이 필요합니다.",
+                    teacherRole: "동기부여자 / 안내자 (Motivator / Guide)",
+                    teacherAction: "열정적인 설명으로 학습 동기를 부여하고, 지시와 더불어 지지적인 태도를 취합니다.",
+                    color: "bg-orange-500",
+                    lightBg: "bg-orange-50",
+                    darkBg: "dark:bg-orange-900/20"
+                },
+                {
+                    stage: 3,
+                    title: "단계 3: 참여적 학습자",
+                    studentStatus: "스스로 학습할 수 있는 능력이 있으며, 목표를 위해 주도적으로 참여합니다.",
+                    teacherRole: "촉진자 (Facilitator)",
+                    teacherAction: "학습자와 동등한 입장에서 토론을 이끌고, 스스로 답을 찾도록 조력합니다.",
+                    color: "bg-blue-500",
+                    lightBg: "bg-blue-50",
+                    darkBg: "dark:bg-blue-900/20"
+                },
+                {
+                    stage: 4,
+                    title: "단계 4: 자기주도적 학습자",
+                    studentStatus: "자신의 학습 목표를 설정하고, 실행 및 평가까지 스스로 해낼 수 있습니다.",
+                    teacherRole: "위임자 / 조언자 (Delegator / Consultant)",
+                    teacherAction: "학습의 통제권을 학생에게 넘기고, 요청이 있을 때만 전문적인 조언을 제공합니다.",
+                    color: "bg-primary",
+                    lightBg: "bg-indigo-50",
+                    darkBg: "dark:bg-indigo-900/20"
+                }
+            ];
+
+            const growButtonsContainer = document.getElementById('grow-buttons');
+            const growDetailPanel = document.getElementById('grow-detail-panel');
+            let activeGrowButton = null;
+
+            // 버튼 생성 렌더링
+            growData.forEach((data, index) => {
+                const btn = document.createElement('button');
+                btn.className = `w-full text-left px-6 py-4 rounded-xl border-2 border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 hover:border-${data.color.split('-')[1]}-400 transition-all duration-200 flex justify-between items-center group`;
+                btn.innerHTML = `
+                    <span class="font-bold text-lg text-gray-800 dark:text-gray-200 group-hover:text-${data.color.split('-')[1]}-500 transition-colors">
+                        Stage ${data.stage}. ${data.title.split(':')[1].trim()}
+                    </span>
+                    <i class="fas fa-chevron-right text-gray-400 group-hover:text-${data.color.split('-')[1]}-500 transition-colors"></i>
+                `;
+
+                btn.addEventListener('click', () => {
+                    // 이전 활성 버튼 스타일 초기화
+                    if (activeGrowButton) {
+                        activeGrowButton.classList.remove('border-primary', 'dark:border-indigo-500', 'shadow-md');
+                        activeGrowButton.classList.add('border-gray-200', 'dark:border-gray-700');
+                    }
+                    
+                    // 현재 버튼 스타일 적용
+                    btn.classList.remove('border-gray-200', 'dark:border-gray-700');
+                    btn.classList.add(`border-${data.color.split('-')[1]}-500`, 'shadow-md');
+                    activeGrowButton = btn;
+
+                    // 상세 패널 업데이트
+                    growDetailPanel.className = `p-8 rounded-2xl shadow-inner border border-gray-100 dark:border-gray-600 min-h-[300px] flex flex-col justify-center transition-all duration-300 ${data.lightBg} ${data.darkBg}`;
+                    growDetailPanel.innerHTML = `
+                        <div class="fade-in">
+                            <div class="inline-block px-3 py-1 rounded-full ${data.color} text-white text-sm font-bold mb-4">
+                                Stage ${data.stage}
+                            </div>
+                            <h3 class="text-2xl font-extrabold text-gray-900 dark:text-white mb-6">${data.title}</h3>
+                            
+                            <div class="mb-6 space-y-4">
+                                <div>
+                                    <h4 class="font-bold text-gray-700 dark:text-gray-300 flex items-center gap-2 mb-1">
+                                        <i class="fas fa-user-graduate text-gray-500"></i> 학습자 특성
+                                    </h4>
+                                    <p class="text-gray-600 dark:text-gray-400 leading-relaxed pl-6">${data.studentStatus}</p>
+                                </div>
+                                <div class="bg-white/60 dark:bg-gray-800/60 p-4 rounded-lg">
+                                    <h4 class="font-bold text-gray-800 dark:text-gray-200 flex items-center gap-2 mb-2">
+                                        <i class="fas fa-chalkboard-teacher text-primary"></i> 교사의 역할: ${data.teacherRole}
+                                    </h4>
+                                    <p class="text-gray-600 dark:text-gray-400 leading-relaxed">${data.teacherAction}</p>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                });
+
+                growButtonsContainer.appendChild(btn);
+            });
+
+
+            /* =========================================
+               3. 학습과 기억 (정보처리이론) 로직
+               ========================================= */
+            const memoryData = {
+                sensory: {
+                    title: "감각 기억 (Sensory Memory)",
+                    icon: "fa-eye text-emerald-500",
+                    desc: "환경으로부터 들어오는 수많은 시각, 청각 등의 자극을 아주 짧은 시간(1~2초 내외) 동안 있는 그대로 유지하는 기억 저장소입니다.",
+                    process: "이 중 **'주의(Attention)'**를 기울인 정보만이 작업기억으로 넘어갑니다. 주의를 받지 못한 정보는 즉시 소멸(망각)됩니다."
+                },
+                working: {
+                    title: "작업 기억 / 단기 기억 (Working Memory)",
+                    icon: "fa-brain text-blue-500",
+                    desc: "정보를 일시적으로 유지하고 동시에 처리하는 정신적 작업 공간입니다. 용량이 매우 제한적입니다(마법의 수 7±2).",
+                    process: "정보를 잊지 않기 위해 반복하는 **'시연(Rehearsal)'**이 필요합니다. 이후 유의미한 형태로 가공하는 과정을 거쳐 장기기억으로 보냅니다."
+                },
+                longterm: {
+                    title: "장기 기억 (Long-term Memory)",
+                    icon: "fa-database text-purple-500",
+                    desc: "정보가 비교적 영구적으로 저장되는 곳으로, 용량에 제한이 없는 것으로 알려져 있습니다. 지식, 경험, 기술 등이 저장됩니다.",
+                    process: "새로운 정보를 기존 지식과 연결하여 저장하는 **'부호화(Encoding)'** 과정이 중요하며, 필요할 때 이를 다시 꺼내는 것을 **'인출(Retrieval)'**이라고 합니다."
+                }
+            };
+
+            const memoryNodes = document.querySelectorAll('.memory-node');
+            const memoryDetailContainer = document.getElementById('memory-detail-container');
+            const memoryDetailContent = document.getElementById('memory-detail-content');
+
+            memoryNodes.forEach(node => {
+                node.addEventListener('click', () => {
+                    const targetKey = node.getAttribute('data-target');
+                    const data = memoryData[targetKey];
+
+                    // 활성화 스타일 처리
+                    memoryNodes.forEach(n => n.classList.remove('ring-4', 'ring-offset-2', 'ring-opacity-50', 'dark:ring-offset-gray-900'));
+                    
+                    let ringColor = '';
+                    if(targetKey === 'sensory') ringColor = 'ring-emerald-500';
+                    if(targetKey === 'working') ringColor = 'ring-blue-500';
+                    if(targetKey === 'longterm') ringColor = 'ring-purple-500';
+                    
+                    node.classList.add('ring-4', 'ring-offset-2', 'ring-opacity-50', 'dark:ring-offset-gray-900', ringColor);
+
+                    // 콘텐츠 렌더링
+                    memoryDetailContainer.classList.remove('hidden-content');
+                    // 애니메이션 재시작을 위한 트릭
+                    memoryDetailContent.classList.remove('fade-in');
+                    void memoryDetailContent.offsetWidth; // trigger reflow
+                    memoryDetailContent.classList.add('fade-in');
+
+                    memoryDetailContent.innerHTML = `
+                        <div class="flex items-center gap-4 mb-4">
+                            <div class="w-12 h-12 rounded-full bg-gray-100 dark:bg-gray-700 flex items-center justify-center text-2xl">
+                                <i class="fas ${data.icon}"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-gray-900 dark:text-white">${data.title}</h3>
+                        </div>
+                        <p class="text-lg text-gray-700 dark:text-gray-300 mb-4 leading-relaxed">
+                            ${data.desc}
+                        </p>
+                        <div class="bg-gray-50 dark:bg-gray-900 p-4 rounded-lg border border-gray-200 dark:border-gray-700">
+                            <h4 class="font-bold text-gray-800 dark:text-gray-200 mb-2">핵심 인지 과정</h4>
+                            <p class="text-gray-600 dark:text-gray-400">
+                                ${data.process.replace(/\*\*(.*?)\*\*/g, '<span class="font-bold text-primary dark:text-indigo-400">$1</span>')}
+                            </p>
+                        </div>
+                    `;
+                    
+                    // 스크롤 약간 이동 (UX 개선)
+                    setTimeout(() => {
+                        memoryDetailContainer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                    }, 100);
+                });
+            });
+
+        });
+    </script>
+</body>
+</html>
